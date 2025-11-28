@@ -1,6 +1,11 @@
-# scores.py (local branch)
+import sys
 
-scores = list(map(int, input("Enter scores separated by space: ").split()))
+if len(sys.argv) < 2:
+    print("Usage: python scores.py <score1> <score2> ...")
+    sys.exit(1)
+
+# Convert arguments to integers
+scores = list(map(int, sys.argv[1:]))
 
 total = sum(scores)
 average = total / len(scores)
